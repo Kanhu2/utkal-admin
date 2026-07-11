@@ -124,7 +124,14 @@ $(document).ready(function () {
         saveBtn.prop('disabled', true).html('Submitting...');
 
         const formData = new FormData(this);
-        formData.append('action', 'save_publication_book');
+
+        if ($('#edit_id').val() != '') {
+            formData.append('action', 'edit_publication_book');
+        } else {
+            formData.append('action', 'save_publication_book');
+        }
+
+        // formData.append('action', 'save_publication_book');
 
         $.ajax({
             url: 'actionForm.php',
@@ -137,20 +144,31 @@ $(document).ready(function () {
             success: function (res) {
                 if (!res.success) {
                     Swal.fire('Validation Error', res.message || 'Please check your details.', 'error');
-                    saveBtn.prop('disabled', false).html('Save Record');
+                    saveBtn.prop('disabled', false);
+
+                    if ($('#edit_id').val() != '') {
+                        saveBtn.html('Update Record');
+                    } else {
+                        saveBtn.html('Save Record');
+                    }
+
                     return;
                 }
 
-                // $('#backend_result').html(res.html).show();
                 Swal.fire('Success', res.message, 'success').then(() => {
-                    // $('#addPublicationBookForm')[0].reset();
                     location.reload();
                     saveBtn.prop('disabled', false).html('Save Record');
                 });
             },
             error: function () {
                 Swal.fire('Error', 'Backend request failed. Please try again.', 'error');
-                saveBtn.prop('disabled', false).html('Save Record');
+                saveBtn.prop('disabled', false);
+
+                if ($('#edit_id').val() != '') {
+                    saveBtn.html('Update Record');
+                } else {
+                    saveBtn.html('Save Record');
+                }
             }
         });
     });
@@ -164,7 +182,14 @@ $(document).ready(function () {
         saveBtn.prop('disabled', true).html('Submitting...');
 
         const formData = new FormData(this);
-        formData.append('action', 'save_conference_proceedings');
+
+        if ($('#edit_id').val() != '') {
+            formData.append('action', 'edit_conference_proceedings');
+        } else {
+            formData.append('action', 'save_conference_proceedings');
+        }
+
+        // formData.append('action', 'save_conference_proceedings');
 
         $.ajax({
             url: 'actionForm.php',
@@ -177,20 +202,32 @@ $(document).ready(function () {
             success: function (res) {
                 if (!res.success) {
                     Swal.fire('Validation Error', res.message || 'Please check your details.', 'error');
-                    saveBtn.prop('disabled', false).html('Save Record');
+                    saveBtn.prop('disabled', false);
+
+                    if ($('#edit_id').val() != '') {
+                        saveBtn.html('Update Record');
+                    } else {
+                        saveBtn.html('Save Record');
+                    }
+
                     return;
                 }
 
                 // $('#backend_result').html(res.html).show();
                 Swal.fire('Success', res.message, 'success').then(() => {
-                    // $('#addConferenceProceedingsForm')[0].reset();
                     location.reload();
                     saveBtn.prop('disabled', false).html('Save Record');
                 });
             },
             error: function () {
                 Swal.fire('Error', 'Backend request failed. Please try again.', 'error');
-                saveBtn.prop('disabled', false).html('Save Record');
+                saveBtn.prop('disabled', false);
+
+                if ($('#edit_id').val() != '') {
+                    saveBtn.html('Update Record');
+                } else {
+                    saveBtn.html('Save Record');
+                }
             }
         });
     });
@@ -204,7 +241,14 @@ $(document).ready(function () {
         saveBtn.prop('disabled', true).html('Submitting...');
 
         const formData = new FormData(this);
-        formData.append('action', 'save_policy_documents');
+
+        if ($('#edit_id').val() != '') {
+            formData.append('action', 'edit_policy_documents');
+        } else {
+            formData.append('action', 'save_policy_documents');
+        }
+
+        // formData.append('action', 'save_policy_documents');
 
         $.ajax({
             url: 'actionForm.php',
@@ -217,20 +261,31 @@ $(document).ready(function () {
             success: function (res) {
                 if (!res.success) {
                     Swal.fire('Validation Error', res.message || 'Please check your details.', 'error');
-                    saveBtn.prop('disabled', false).html('Save Record');
+                    saveBtn.prop('disabled', false);
+
+                    if ($('#edit_id').val() != '') {
+                        saveBtn.html('Update Record');
+                    } else {
+                        saveBtn.html('Save Record');
+                    }
+
                     return;
                 }
 
-                // $('#backend_result').html(res.html).show();
                 Swal.fire('Success', res.message, 'success').then(() => {
-                    // $('#addPolicyDocumentsForm')[0].reset();
                     location.reload();
                     saveBtn.prop('disabled', false).html('Save Record');
                 });
             },
             error: function () {
                 Swal.fire('Error', 'Backend request failed. Please try again.', 'error');
-                saveBtn.prop('disabled', false).html('Save Record');
+                saveBtn.prop('disabled', false);
+
+                if ($('#edit_id').val() != '') {
+                    saveBtn.html('Update Record');
+                } else {
+                    saveBtn.html('Save Record');
+                }
             }
         });
     });
@@ -244,7 +299,14 @@ $(document).ready(function () {
         saveBtn.prop('disabled', true).html('Submitting...');
 
         const formData = new FormData(this);
-        formData.append('action', 'save_patent_product');
+
+        if ($('#edit_id').val() != '') {
+            formData.append('action', 'edit_patent_product');
+        } else {
+            formData.append('action', 'save_patent_product');
+        }
+
+        // formData.append('action', 'save_patent_product');
 
         $.ajax({
             url: 'actionForm.php',
@@ -257,7 +319,14 @@ $(document).ready(function () {
             success: function (res) {
                 if (!res.success) {
                     Swal.fire('Validation Error', res.message || 'Please check your details.', 'error');
-                    saveBtn.prop('disabled', false).html('Save Record');
+                    saveBtn.prop('disabled', false);
+
+                    if ($('#edit_id').val() != '') {
+                        saveBtn.html('Update Record');
+                    } else {
+                        saveBtn.html('Save Record');
+                    }
+
                     return;
                 }
 
@@ -270,7 +339,13 @@ $(document).ready(function () {
             },
             error: function () {
                 Swal.fire('Error', 'Backend request failed. Please try again.', 'error');
-                saveBtn.prop('disabled', false).html('Save Record');
+                saveBtn.prop('disabled', false);
+
+                if ($('#edit_id').val() != '') {
+                    saveBtn.html('Update Record');
+                } else {
+                    saveBtn.html('Save Record');
+                }
             }
         });
     });
@@ -284,7 +359,14 @@ $(document).ready(function () {
         saveBtn.prop('disabled', true).html('Submitting...');
 
         const formData = new FormData(this);
-        formData.append('action', 'save_e_contents');
+
+        if ($('#edit_id').val() != '') {
+            formData.append('action', 'edit_e_contents');
+        } else {
+            formData.append('action', 'save_e_contents');
+        }
+
+        // formData.append('action', 'save_e_contents');
 
         $.ajax({
             url: 'actionForm.php',
@@ -297,7 +379,14 @@ $(document).ready(function () {
             success: function (res) {
                 if (!res.success) {
                     Swal.fire('Validation Error', res.message || 'Please check your details.', 'error');
-                    saveBtn.prop('disabled', false).html('Save Record');
+                    saveBtn.prop('disabled', false);
+
+                    if ($('#edit_id').val() != '') {
+                        saveBtn.html('Update Record');
+                    } else {
+                        saveBtn.html('Save Record');
+                    }
+
                     return;
                 }
 
@@ -310,7 +399,13 @@ $(document).ready(function () {
             },
             error: function () {
                 Swal.fire('Error', 'Backend request failed. Please try again.', 'error');
-                saveBtn.prop('disabled', false).html('Save Record');
+                saveBtn.prop('disabled', false);
+
+                if ($('#edit_id').val() != '') {
+                    saveBtn.html('Update Record');
+                } else {
+                    saveBtn.html('Save Record');
+                }
             }
         });
     });

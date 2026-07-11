@@ -596,7 +596,7 @@ $endRecord = min($offset + $limit, $totalRecords);
 
             // Change title & button text
             $('#formViewContainer h2').text('Edit Record');
-            $('#saveProjectConsultancy').html('<i class="fa-regular fa-floppy-disk"></i> Update Record');
+            $('#savePublicationJournal').html('<i class="fa-regular fa-floppy-disk"></i> Update Record');
 
             // Store ID
             $('#edit_id').val(data.id);

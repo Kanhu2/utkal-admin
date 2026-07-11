@@ -1006,8 +1006,47 @@ if (isset($_POST['action']) && $_POST['action'] == 'save_policy_documents') {
         // move_uploaded_file($file['tmp_name'], $uploadPath . $newFileName);
     }
 
-    $stmt = $mysqli->prepare("INSERT INTO policy_documents (author_contributor, co_authors, policy_book_title, institution_name, publication_year, isbn, volume_no, version, same_affiliating_institution, publisher_name, publisher_address, referred_link, upload_file, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssssssssssssss", $authorName, $coAuthorsName, $policyBook, $instituteName, $publicationYear, $isbnNo, $volumeNo, $version, $sameAffiliation, $publisherName, $addressOfPublisher, $referredLink, $newFileName, $createdAt, $updatedAt);
+    $stmt = $mysqli->prepare(
+        "INSERT INTO policy_documents (
+            author_contributor, 
+            co_authors, 
+            policy_book_title, 
+            institution_name, 
+            publication_year, 
+            isbn, 
+            volume_no, 
+            version, 
+            same_affiliating_institution, 
+            publisher_name, 
+            publisher_address, 
+            referred_link, 
+            upload_file, 
+            created_at, 
+            updated_at
+        ) VALUES (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        )"
+    );
+
+    $stmt->bind_param(
+        "sssssssssssssss",
+        $authorName,
+        $coAuthorsName,
+        $policyBook,
+        $instituteName,
+        $publicationYear,
+        $isbnNo,
+        $volumeNo,
+        $version,
+        $sameAffiliation,
+        $publisherName,
+        $addressOfPublisher,
+        $referredLink,
+        $newFileName,
+        $createdAt,
+        $updatedAt
+    );
+
     if ($stmt->execute()) {
         move_uploaded_file(
             $_FILES['fileUploadInput']['tmp_name'],
@@ -1098,8 +1137,39 @@ if (isset($_POST['action']) && $_POST['action'] == 'save_patent_product') {
         // move_uploaded_file($file['tmp_name'], $uploadPath . $newFileName);
     }
 
-    $stmt = $mysqli->prepare("INSERT INTO patent_ipr (contributors, institutional_affiliation, ipr_type, patent_number, patent_title, patent_location, award_publish_year, application_reference, upload_file, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssssssssss", $contributerName, $institutionalAffiliation, $iprType, $patentNumber, $patentTitle, $patentLocation, $publishYear, $appref, $newFileName, $createdAt, $updatedAt);
+    $stmt = $mysqli->prepare(
+        "INSERT INTO patent_ipr (
+            contributors, 
+            institutional_affiliation, 
+            ipr_type, 
+            patent_number, 
+            patent_title, 
+            patent_location, 
+            award_publish_year, 
+            application_reference, 
+            upload_file, 
+            created_at, 
+            updated_at
+        ) VALUES (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        )"
+    );
+
+    $stmt->bind_param(
+        "sssssssssss",
+        $contributerName,
+        $institutionalAffiliation,
+        $iprType,
+        $patentNumber,
+        $patentTitle,
+        $patentLocation,
+        $publishYear,
+        $appref,
+        $newFileName,
+        $createdAt,
+        $updatedAt
+    );
+
     if ($stmt->execute()) {
         move_uploaded_file(
             $_FILES['fileUploadInput']['tmp_name'],
@@ -1136,8 +1206,68 @@ if (isset($_POST['action']) && $_POST['action'] == 'save_e_contents') {
     $createdAt = date('Y-m-d H:i:s');
     $updatedAt = date('Y-m-d H:i:s');
 
-    if (empty($authorName) || empty($moduleName) || empty($publishYear) || empty($learningLevel) || empty($courseName) || empty($courseCode) || empty($contentType) || empty($language) || empty($duration) || empty($platform)) {
-        echo json_encode(['success' => false, 'message' => 'Please fill all required fields.']);
+    if (empty($authorName) || $authorName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Author name.']);
+        exit;
+    }
+
+    if (empty($moduleName) || $moduleName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Module name.']);
+        exit;
+    }
+
+    if (empty($publishYear) || $publishYear === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Publish Year.']);
+        exit;
+    }
+
+    if (empty($learningLevel) || $learningLevel === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Level of Learning.']);
+        exit;
+    }
+
+    if (empty($courseName) || $courseName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Course name.']);
+        exit;
+    }
+
+    if (empty($courseCode) || $courseCode === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Course code.']);
+        exit;
+    }
+
+    if (empty($contentType) || $contentType === '') {
+        echo json_encode(['success' => false, 'message' => 'Select Type of Content.']);
+        exit;
+    }
+
+    if (empty($language) || $language === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Language of Instruction.']);
+        exit;
+    }
+
+    if (empty($duration) || $duration === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Course duration.']);
+        exit;
+    }
+
+    if (empty($platform) || $platform === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Platform.']);
+        exit;
+    }
+
+    if (empty($fundingDetails) || $fundingDetails === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Funding Details.']);
+        exit;
+    }
+
+    if (empty($link) || $link === '') {
+        echo json_encode(['success' => false, 'message' => 'Please Provide Link.']);
+        exit;
+    }
+
+    if (!empty($link) && !filter_var($link, FILTER_VALIDATE_URL)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Valid Link.']);
         exit;
     }
 
@@ -1170,8 +1300,47 @@ if (isset($_POST['action']) && $_POST['action'] == 'save_e_contents') {
         move_uploaded_file($file['tmp_name'], $uploadPath . $newFileName);
     }
 
-    $stmt = $mysqli->prepare("INSERT INTO e_contents (author_name, module_name, year, learning_level, course_subject_name, course_code, content_type, instruction_language, duration, platform_name, funding_grant_details, content_link, upload_file, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssssssssssssss", $authorName, $moduleName, $publishYear, $learningLevel, $courseName, $courseCode, $contentType, $language, $duration, $platform, $fundingDetails, $link, $newFileName, $createdAt, $updatedAt);
+    $stmt = $mysqli->prepare(
+        "INSERT INTO e_contents (
+            author_name, 
+            module_name, 
+            year, 
+            learning_level, 
+            course_subject_name, 
+            course_code, 
+            content_type, 
+            instruction_language, 
+            duration, 
+            platform_name, 
+            funding_grant_details, 
+            content_link, 
+            upload_file, 
+            created_at, 
+            updated_at
+        ) VALUES (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        )"
+    );
+
+    $stmt->bind_param(
+        "sssssssssssssss",
+        $authorName,
+        $moduleName,
+        $publishYear,
+        $learningLevel,
+        $courseName,
+        $courseCode,
+        $contentType,
+        $language,
+        $duration,
+        $platform,
+        $fundingDetails,
+        $link,
+        $newFileName,
+        $createdAt,
+        $updatedAt
+    );
+
     if ($stmt->execute()) {
         move_uploaded_file(
             $_FILES['fileUploadInput']['tmp_name'],
@@ -1816,8 +1985,8 @@ if (isset($_POST['action']) && $_POST['action'] == 'edit_project_consultancy') {
             project_status = ?,
             upload_file = ?,
             updated_at = ?
-        WHERE id = ?
-    ");
+            WHERE id = ?
+        ");
 
         $stmt->bind_param(
             "ssssssssdssssi",
@@ -2156,8 +2325,8 @@ if (isset($_POST['action']) && $_POST['action'] == 'edit_publication_journal') {
             article_link = ?,
             upload_file = ?,
             updated_at = ?
-        WHERE id = ?
-    ");
+            WHERE id = ?
+        ");
 
         $stmt->bind_param(
             "ssssssssssssssssssi",
@@ -2225,6 +2394,181 @@ if (isset($_POST['action']) && $_POST['action'] == 'delete_publication_journal')
 }
 
 
+if (isset($_POST['action']) && $_POST['action'] == 'view_publication_book') {
+    $id = intval($_POST['id']);
+
+    $stmt = $mysqli->prepare("SELECT * FROM book_publications WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    echo json_encode([
+        'success' => true,
+        'data' => $row
+    ]);
+
+    exit;
+}
+
+if (isset($_POST['action']) && $_POST['action'] == 'edit_publication_book') {
+
+    $id = intval($_POST['edit_id']);
+
+    $authorName = trim($_POST['authorName'] ?? '');
+    $coAuthorsName = trim($_POST['coAuthorsName'] ?? '');
+    $category = trim($_POST['category'] ?? '');
+    $bookName = trim($_POST['bookName'] ?? '');
+    $chapterName = trim($_POST['chapterName'] ?? '');
+    $proceedingName = trim($_POST['proceedingName'] ?? '');
+    $publicationYear = trim($_POST['publicationYear'] ?? '');
+    $isbnNo = trim($_POST['isbnNo'] ?? '');
+    $volumeNo = trim($_POST['volumeNo'] ?? '');
+    $version = trim($_POST['version'] ?? '');
+    $sameAffiliation = trim($_POST['sameAffiliation'] ?? '');
+    $publisherName = trim($_POST['publisherName'] ?? '');
+    $addressOfPublisher = trim($_POST['addressOfPublisher'] ?? '');
+    $referredLink = trim($_POST['referredLink'] ?? '');
+
+    if (empty($authorName)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Author Name.']);
+        exit;
+    } else if (empty($coAuthorsName)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Co-Authors Name.']);
+        exit;
+    } else if (empty($category)) {
+        echo json_encode(['success' => false, 'message' => 'Select Category.']);
+        exit;
+    } else if (empty($publicationYear)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Publication Year.']);
+        exit;
+    } else if (empty($isbnNo)) {
+        echo json_encode(['success' => false, 'message' => 'Enter ISBN Number.']);
+        exit;
+    } else if (empty($volumeNo)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Volume Number.']);
+        exit;
+    } else if (empty($version)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Version.']);
+        exit;
+    } else if (empty($sameAffiliation)) {
+        echo json_encode(['success' => false, 'message' => 'Select Affiliating Institution.']);
+        exit;
+    } else if (empty($publisherName)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Publisher Name.']);
+        exit;
+    } else if (empty($addressOfPublisher)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Address of Publisher.']);
+        exit;
+    } else {
+        // Get existing file from database
+        $oldFile = '';
+
+        $fileQuery = $mysqli->prepare("SELECT upload_file FROM book_publications WHERE id = ?");
+        $fileQuery->bind_param("i", $id);
+        $fileQuery->execute();
+        $fileResult = $fileQuery->get_result();
+
+        if ($fileResult->num_rows > 0) {
+            $fileRow = $fileResult->fetch_assoc();
+            $oldFile = $fileRow['upload_file'];
+        }
+
+        $uploadFile = $oldFile;
+
+        // New file uploaded
+        if (
+            isset($_FILES['fileUploadInput']) &&
+            $_FILES['fileUploadInput']['error'] == 0
+        ) {
+
+            $uploadDir = "uploads/book_publications/";
+
+            $fileExt = strtolower(
+                pathinfo($_FILES['fileUploadInput']['name'], PATHINFO_EXTENSION)
+            );
+
+            $newFileName = 'file_' . time() . '_' . rand(1000, 9999) . '.' . $fileExt;
+
+            if (
+                move_uploaded_file(
+                    $_FILES['fileUploadInput']['tmp_name'],
+                    $uploadDir . $newFileName
+                )
+            ) {
+
+                // Delete old file
+                if (
+                    !empty($oldFile) &&
+                    file_exists($uploadDir . $oldFile)
+                ) {
+                    unlink($uploadDir . $oldFile);
+                }
+
+                $uploadFile = $newFileName;
+            }
+        }
+
+        $updatedAt = date('Y-m-d H:i:s');
+
+        $stmt = $mysqli->prepare("UPDATE book_publications SET
+            author_name = ?, 
+            co_authors = ?, 
+            category = ?, 
+            book_title = ?, 
+            chapter_title = ?, 
+            conference_proceedings_title = ?, 
+            publication_year = ?, 
+            isbn = ?, 
+            volume_no = ?, 
+            version = ?, 
+            same_affiliating_institution = ?, 
+            publisher_name = ?, 
+            publisher_address = ?, 
+            referred_link = ?, 
+            upload_file = ?,
+            updated_at = ?
+            WHERE id = ?
+        ");
+
+        $stmt->bind_param(
+            "ssssssssssssssssi",
+            $authorName,
+            $coAuthorsName,
+            $category,
+            $bookName,
+            $chapterName,
+            $proceedingName,
+            $publicationYear,
+            $isbnNo,
+            $volumeNo,
+            $version,
+            $sameAffiliation,
+            $publisherName,
+            $addressOfPublisher,
+            $referredLink,
+            $uploadFile,
+            $updatedAt,
+            $id
+        );
+
+        if ($stmt->execute()) {
+            echo json_encode([
+                'success' => true,
+                'message' => 'Record updated successfully.'
+            ]);
+        } else {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Failed to update record.'
+            ]);
+        }
+    }
+
+    exit;
+}
+
 if (isset($_POST['action']) && $_POST['action'] == 'delete_publication_book') {
 
     $id = intval($_POST['id']);
@@ -2244,6 +2588,212 @@ if (isset($_POST['action']) && $_POST['action'] == 'delete_publication_book') {
             'success' => false,
             'message' => 'Delete failed.'
         ]);
+    }
+
+    exit;
+}
+
+
+if (isset($_POST['action']) && $_POST['action'] == 'view_conference_proceedings') {
+    $id = intval($_POST['id']);
+
+    $stmt = $mysqli->prepare("SELECT * FROM conference_proceedings WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    echo json_encode([
+        'success' => true,
+        'data' => $row
+    ]);
+
+    exit;
+}
+
+if (isset($_POST['action']) && $_POST['action'] == 'edit_conference_proceedings') {
+
+    $id = intval($_POST['edit_id']);
+
+    $authorName = trim($_POST['authorName'] ?? '');
+    $coAuthorsName = trim($_POST['coAuthorsName'] ?? '');
+    $category = trim($_POST['category'] ?? '');
+    $conferenceName = trim($_POST['conferenceName'] ?? '');
+    $startDate = trim($_POST['startDate'] ?? '');
+    $endDate = trim($_POST['endDate'] ?? '');
+    $proceedingName = trim($_POST['proceedingName'] ?? '');
+    $chapterName = trim($_POST['chapterName'] ?? '');
+    $publicationYear = trim($_POST['publicationYear'] ?? '');
+    $isbnNo = trim($_POST['isbnNo'] ?? '');
+    $volumeNo = trim($_POST['volumeNo'] ?? '');
+    $issueNo = trim($_POST['issueNo'] ?? '');
+    $version = trim($_POST['version'] ?? '');
+    $sameAffiliation = trim($_POST['sameAffiliation'] ?? '');
+    $publisherName = trim($_POST['publisherName'] ?? '');
+    $addressOfPublisher = trim($_POST['addressOfPublisher'] ?? '');
+    $referredLink = trim($_POST['referredLink'] ?? '');
+
+    if (empty($authorName) || $authorName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Author Name.']);
+        exit;
+    } else if (empty($coAuthorsName) || $coAuthorsName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Co-Authors Name.']);
+        exit;
+    } else if (empty($category) || $category === '') {
+        echo json_encode(['success' => false, 'message' => 'Select Category.']);
+        exit;
+    } else if (empty($conferenceName) || $conferenceName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Conference Title.']);
+        exit;
+    } else if (empty($startDate) || $startDate === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Start Date.']);
+        exit;
+    } else if (empty($endDate) || $endDate === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter End Date.']);
+        exit;
+    } else if ($startDate > $endDate) {
+        echo json_encode(['success' => false, 'message' => 'Start Date must be less than the End Date.']);
+        exit;
+    } else if (empty($proceedingName) || $proceedingName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Proceeding Name.']);
+        exit;
+    } else if (empty($chapterName) || $chapterName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Chapter Name.']);
+        exit;
+    } else if (empty($publicationYear) || $coAuthorsName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Publication Year.']);
+        exit;
+    } else if (empty($isbnNo) || $isbnNo === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter ISBN/ISSN Number.']);
+        exit;
+    } else if (empty($volumeNo) || $volumeNo === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Volume Number.']);
+        exit;
+    } else if (empty($issueNo) || $issueNo === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Issue Number.']);
+        exit;
+    } else if (empty($version) || $version === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Version.']);
+        exit;
+    } else if (empty($sameAffiliation) || $sameAffiliation === '') {
+        echo json_encode(['success' => false, 'message' => 'Select Affiliating Institution.']);
+        exit;
+    } else if (empty($publisherName) || $publisherName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Publisher Name.']);
+        exit;
+    } else if (empty($addressOfPublisher) || $addressOfPublisher === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Address of Publisher.']);
+        exit;
+    } else {
+        // Get existing file from database
+        $oldFile = '';
+
+        $fileQuery = $mysqli->prepare("SELECT upload_file FROM conference_proceedings WHERE id = ?");
+        $fileQuery->bind_param("i", $id);
+        $fileQuery->execute();
+        $fileResult = $fileQuery->get_result();
+
+        if ($fileResult->num_rows > 0) {
+            $fileRow = $fileResult->fetch_assoc();
+            $oldFile = $fileRow['upload_file'];
+        }
+
+        $uploadFile = $oldFile;
+
+        // New file uploaded
+        if (
+            isset($_FILES['fileUploadInput']) &&
+            $_FILES['fileUploadInput']['error'] == 0
+        ) {
+
+            $uploadDir = "uploads/conference_proceedings/";
+
+            $fileExt = strtolower(
+                pathinfo($_FILES['fileUploadInput']['name'], PATHINFO_EXTENSION)
+            );
+
+            $newFileName = 'file_' . time() . '_' . rand(1000, 9999) . '.' . $fileExt;
+
+            if (
+                move_uploaded_file(
+                    $_FILES['fileUploadInput']['tmp_name'],
+                    $uploadDir . $newFileName
+                )
+            ) {
+
+                // Delete old file
+                if (
+                    !empty($oldFile) &&
+                    file_exists($uploadDir . $oldFile)
+                ) {
+                    unlink($uploadDir . $oldFile);
+                }
+
+                $uploadFile = $newFileName;
+            }
+        }
+
+        $updatedAt = date('Y-m-d H:i:s');
+
+        $stmt = $mysqli->prepare("UPDATE conference_proceedings SET
+            author_name = ?, 
+            co_authors = ?, 
+            category = ?, 
+            conference_title = ?, 
+            date_from = ?, 
+            date_to = ?, 
+            proceedings_title = ?, 
+            chapter_title = ?, 
+            publication_year = ?, 
+            isbn_issn = ?, 
+            volume_no = ?, 
+            issue_no = ?, 
+            version = ?, 
+            same_affiliating_institution = ?, 
+            publisher_name = ?, 
+            publisher_address = ?, 
+            referred_link = ?,
+            upload_file = ?,
+            updated_at = ?
+            WHERE id = ?
+        ");
+
+        $stmt->bind_param(
+            "sssssssssssssssssssi",
+            $authorName,
+            $coAuthorsName,
+            $category,
+            $conferenceName,
+            $startDate,
+            $endDate,
+            $proceedingName,
+            $chapterName,
+            $publicationYear,
+            $isbnNo,
+            $volumeNo,
+            $issueNo,
+            $version,
+            $sameAffiliation,
+            $publisherName,
+            $addressOfPublisher,
+            $referredLink,
+            $uploadFile,
+            $updatedAt,
+            $id
+        );
+
+        if ($stmt->execute()) {
+            echo json_encode([
+                'success' => true,
+                'message' => 'Record updated successfully.'
+            ]);
+        } else {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Failed to update record.'
+            ]);
+        }
     }
 
     exit;
@@ -2273,6 +2823,179 @@ if (isset($_POST['action']) && $_POST['action'] == 'delete_conference_proceeding
     exit;
 }
 
+
+if (isset($_POST['action']) && $_POST['action'] == 'view_policy_documents') {
+    $id = intval($_POST['id']);
+
+    $stmt = $mysqli->prepare("SELECT * FROM policy_documents WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    echo json_encode([
+        'success' => true,
+        'data' => $row
+    ]);
+
+    exit;
+}
+
+if (isset($_POST['action']) && $_POST['action'] == 'edit_policy_documents') {
+
+    $id = intval($_POST['edit_id']);
+
+    $authorName = trim($_POST['authorName'] ?? '');
+    $coAuthorsName = trim($_POST['coAuthorsName'] ?? '');
+    $policyBook = trim($_POST['policyBook'] ?? '');
+    $instituteName = trim($_POST['instituteName'] ?? '');
+    $publicationYear = trim($_POST['publicationYear'] ?? '');
+    $isbnNo = trim($_POST['isbnNo'] ?? '');
+    $volumeNo = trim($_POST['volumeNo'] ?? '');
+    $version = trim($_POST['version'] ?? '');
+    $sameAffiliation = trim($_POST['sameAffiliation'] ?? '');
+    $publisherName = trim($_POST['publisherName'] ?? '');
+    $addressOfPublisher = trim($_POST['addressOfPublisher'] ?? '');
+    $referredLink = trim($_POST['referredLink'] ?? '');
+    $newFileName = '';
+    $createdAt = date('Y-m-d H:i:s');
+    $updatedAt = date('Y-m-d H:i:s');
+
+    if (empty($authorName)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Author/Contributor.']);
+        exit;
+    } else if (empty($coAuthorsName)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Co-Authors Name.']);
+        exit;
+    } else if (empty($policyBook)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Policy Book Title.']);
+        exit;
+    } else if (empty($publicationYear)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Publication Year.']);
+        exit;
+    } else if (empty($isbnNo)) {
+        echo json_encode(['success' => false, 'message' => 'Enter ISBN.']);
+        exit;
+    } else if (empty($volumeNo)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Volume Number.']);
+        exit;
+    } else if (empty($version)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Version.']);
+        exit;
+    } else if (empty($sameAffiliation)) {
+        echo json_encode(['success' => false, 'message' => 'Select Affiliating Institution.']);
+        exit;
+    } else if (empty($publisherName)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Publisher Name.']);
+        exit;
+    } else if (empty($addressOfPublisher)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Address of Publisher.']);
+        exit;
+    } else {
+        // Get existing file from database
+        $oldFile = '';
+
+        $fileQuery = $mysqli->prepare("SELECT upload_file FROM policy_documents WHERE id = ?");
+        $fileQuery->bind_param("i", $id);
+        $fileQuery->execute();
+        $fileResult = $fileQuery->get_result();
+
+        if ($fileResult->num_rows > 0) {
+            $fileRow = $fileResult->fetch_assoc();
+            $oldFile = $fileRow['upload_file'];
+        }
+
+        $uploadFile = $oldFile;
+
+        // New file uploaded
+        if (
+            isset($_FILES['fileUploadInput']) &&
+            $_FILES['fileUploadInput']['error'] == 0
+        ) {
+
+            $uploadDir = "uploads/policy_documents/";
+
+            $fileExt = strtolower(
+                pathinfo($_FILES['fileUploadInput']['name'], PATHINFO_EXTENSION)
+            );
+
+            $newFileName = 'file_' . time() . '_' . rand(1000, 9999) . '.' . $fileExt;
+
+            if (
+                move_uploaded_file(
+                    $_FILES['fileUploadInput']['tmp_name'],
+                    $uploadDir . $newFileName
+                )
+            ) {
+
+                // Delete old file
+                if (
+                    !empty($oldFile) &&
+                    file_exists($uploadDir . $oldFile)
+                ) {
+                    unlink($uploadDir . $oldFile);
+                }
+
+                $uploadFile = $newFileName;
+            }
+        }
+
+        $updatedAt = date('Y-m-d H:i:s');
+
+        $stmt = $mysqli->prepare("UPDATE policy_documents SET
+            author_contributor = ?, 
+            co_authors = ?, 
+            policy_book_title = ?, 
+            institution_name = ?, 
+            publication_year = ?, 
+            isbn = ?, 
+            volume_no = ?, 
+            version = ?, 
+            same_affiliating_institution = ?, 
+            publisher_name = ?, 
+            publisher_address = ?, 
+            referred_link = ?,
+            upload_file = ?,
+            updated_at = ?
+            WHERE id = ?
+        ");
+
+        $stmt->bind_param(
+            "ssssssssssssssi",
+            $authorName,
+            $coAuthorsName,
+            $policyBook,
+            $instituteName,
+            $publicationYear,
+            $isbnNo,
+            $volumeNo,
+            $version,
+            $sameAffiliation,
+            $publisherName,
+            $addressOfPublisher,
+            $referredLink,
+            $uploadFile,
+            $updatedAt,
+            $id
+        );
+
+        if ($stmt->execute()) {
+            echo json_encode([
+                'success' => true,
+                'message' => 'Record updated successfully.'
+            ]);
+        } else {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Failed to update record.'
+            ]);
+        }
+    }
+
+    exit;
+}
+
 if (isset($_POST['action']) && $_POST['action'] == 'delete_policy_documents') {
 
     $id = intval($_POST['id']);
@@ -2297,6 +3020,158 @@ if (isset($_POST['action']) && $_POST['action'] == 'delete_policy_documents') {
     exit;
 }
 
+
+if (isset($_POST['action']) && $_POST['action'] == 'view_patent_product') {
+    $id = intval($_POST['id']);
+
+    $stmt = $mysqli->prepare("SELECT * FROM patent_ipr WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    echo json_encode([
+        'success' => true,
+        'data' => $row
+    ]);
+
+    exit;
+}
+
+if (isset($_POST['action']) && $_POST['action'] == 'edit_patent_product') {
+
+    $id = intval($_POST['edit_id']);
+
+    $contributerName = trim($_POST['contributerName'] ?? '');
+    $institutionalAffiliation = trim($_POST['institutionalAffiliation'] ?? '');
+    $iprType = trim($_POST['iprType'] ?? '');
+    $patentNumber = trim($_POST['patentNumber'] ?? '');
+    $patentTitle = trim($_POST['patentTitle'] ?? '');
+    $patentLocation = trim($_POST['patentLocation'] ?? '');
+    $publishYear = trim($_POST['publishYear'] ?? '');
+    $appref = trim($_POST['appref'] ?? '');
+
+    if (empty($contributerName) || $contributerName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Contributor name.']);
+        exit;
+    } else if (empty($institutionalAffiliation) || $institutionalAffiliation === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Institutional Affiliation.']);
+        exit;
+    } else if (empty($iprType) || $iprType === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter IPR Type.']);
+        exit;
+    } else if (empty($patentNumber) || $patentNumber === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Patent Number.']);
+        exit;
+    } else if (empty($patentTitle) || $patentTitle === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Patent Title.']);
+        exit;
+    } else if (empty($patentLocation) || $patentLocation === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Patent Location.']);
+        exit;
+    } else if (empty($publishYear) || $publishYear === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Publish Year.']);
+        exit;
+    } else if (empty($appref) || $appref === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Application Reference.']);
+        exit;
+    } else {
+        // Get existing file from database
+        $oldFile = '';
+
+        $fileQuery = $mysqli->prepare("SELECT upload_file FROM patent_ipr WHERE id = ?");
+        $fileQuery->bind_param("i", $id);
+        $fileQuery->execute();
+        $fileResult = $fileQuery->get_result();
+
+        if ($fileResult->num_rows > 0) {
+            $fileRow = $fileResult->fetch_assoc();
+            $oldFile = $fileRow['upload_file'];
+        }
+
+        $uploadFile = $oldFile;
+
+        // New file uploaded
+        if (
+            isset($_FILES['fileUploadInput']) &&
+            $_FILES['fileUploadInput']['error'] == 0
+        ) {
+
+            $uploadDir = "uploads/patent_ipr/";
+
+            $fileExt = strtolower(
+                pathinfo($_FILES['fileUploadInput']['name'], PATHINFO_EXTENSION)
+            );
+
+            $newFileName = 'file_' . time() . '_' . rand(1000, 9999) . '.' . $fileExt;
+
+            if (
+                move_uploaded_file(
+                    $_FILES['fileUploadInput']['tmp_name'],
+                    $uploadDir . $newFileName
+                )
+            ) {
+
+                // Delete old file
+                if (
+                    !empty($oldFile) &&
+                    file_exists($uploadDir . $oldFile)
+                ) {
+                    unlink($uploadDir . $oldFile);
+                }
+
+                $uploadFile = $newFileName;
+            }
+        }
+
+        $updatedAt = date('Y-m-d H:i:s');
+
+        $stmt = $mysqli->prepare("UPDATE patent_ipr SET
+            contributors = ?, 
+            institutional_affiliation = ?, 
+            ipr_type = ?, 
+            patent_number = ?, 
+            patent_title = ?, 
+            patent_location = ?, 
+            award_publish_year = ?, 
+            application_reference = ?,
+            upload_file = ?,
+            updated_at = ?
+            WHERE id = ?
+        ");
+
+        $stmt->bind_param(
+            "ssssssssssi",
+            $contributerName,
+            $institutionalAffiliation,
+            $iprType,
+            $patentNumber,
+            $patentTitle,
+            $patentLocation,
+            $publishYear,
+            $appref,
+            $uploadFile,
+            $updatedAt,
+            $id
+        );
+
+        if ($stmt->execute()) {
+            echo json_encode([
+                'success' => true,
+                'message' => 'Record updated successfully.'
+            ]);
+        } else {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Failed to update record.'
+            ]);
+        }
+    }
+
+    exit;
+}
+
 if (isset($_POST['action']) && $_POST['action'] == 'delete_patent_product') {
 
     $id = intval($_POST['id']);
@@ -2316,6 +3191,185 @@ if (isset($_POST['action']) && $_POST['action'] == 'delete_patent_product') {
             'success' => false,
             'message' => 'Delete failed.'
         ]);
+    }
+
+    exit;
+}
+
+
+if (isset($_POST['action']) && $_POST['action'] == 'view_e_contents') {
+    $id = intval($_POST['id']);
+
+    $stmt = $mysqli->prepare("SELECT * FROM e_contents WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    echo json_encode([
+        'success' => true,
+        'data' => $row
+    ]);
+
+    exit;
+}
+
+if (isset($_POST['action']) && $_POST['action'] == 'edit_e_contents') {
+
+    $id = intval($_POST['edit_id']);
+
+    $authorName = trim($_POST['authorName'] ?? '');
+    $moduleName = trim($_POST['moduleName'] ?? '');
+    $publishYear = trim($_POST['publishYear'] ?? '');
+    $learningLevel = trim($_POST['learningLevel'] ?? '');
+    $courseName = trim($_POST['courseName'] ?? '');
+    $courseCode = trim($_POST['courseCode'] ?? '');
+    $contentType = trim($_POST['contentType'] ?? '');
+    $language = trim($_POST['language'] ?? '');
+    $duration = trim($_POST['duration'] ?? '');
+    $platform = trim($_POST['platform'] ?? '');
+    $fundingDetails = trim($_POST['fundingDetails'] ?? '');
+    $link = trim($_POST['link'] ?? '');
+
+    if (empty($authorName) || $authorName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Author name.']);
+        exit;
+    } else if (empty($moduleName) || $moduleName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Module name.']);
+        exit;
+    } else if (empty($publishYear) || $publishYear === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Publish Year.']);
+        exit;
+    } else if (empty($learningLevel) || $learningLevel === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Level of Learning.']);
+        exit;
+    } else if (empty($courseName) || $courseName === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Course name.']);
+        exit;
+    } else if (empty($courseCode) || $courseCode === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Course code.']);
+        exit;
+    } else if (empty($contentType) || $contentType === '') {
+        echo json_encode(['success' => false, 'message' => 'Select Type of Content.']);
+        exit;
+    } else if (empty($language) || $language === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Language of Instruction.']);
+        exit;
+    } else if (empty($duration) || $duration === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Course duration.']);
+        exit;
+    } else if (empty($platform) || $platform === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Platform.']);
+        exit;
+    } else if (empty($fundingDetails) || $fundingDetails === '') {
+        echo json_encode(['success' => false, 'message' => 'Enter Funding Details.']);
+        exit;
+    } else if (empty($link) || $link === '') {
+        echo json_encode(['success' => false, 'message' => 'Please Provide Link.']);
+        exit;
+    } else if (!empty($link) && !filter_var($link, FILTER_VALIDATE_URL)) {
+        echo json_encode(['success' => false, 'message' => 'Enter Valid Link.']);
+        exit;
+    } else {
+        // Get existing file from database
+        $oldFile = '';
+
+        $fileQuery = $mysqli->prepare("SELECT upload_file FROM e_contents WHERE id = ?");
+        $fileQuery->bind_param("i", $id);
+        $fileQuery->execute();
+        $fileResult = $fileQuery->get_result();
+
+        if ($fileResult->num_rows > 0) {
+            $fileRow = $fileResult->fetch_assoc();
+            $oldFile = $fileRow['upload_file'];
+        }
+
+        $uploadFile = $oldFile;
+
+        // New file uploaded
+        if (
+            isset($_FILES['fileUploadInput']) &&
+            $_FILES['fileUploadInput']['error'] == 0
+        ) {
+
+            $uploadDir = "uploads/e_contents/";
+
+            $fileExt = strtolower(
+                pathinfo($_FILES['fileUploadInput']['name'], PATHINFO_EXTENSION)
+            );
+
+            $newFileName = 'file_' . time() . '_' . rand(1000, 9999) . '.' . $fileExt;
+
+            if (
+                move_uploaded_file(
+                    $_FILES['fileUploadInput']['tmp_name'],
+                    $uploadDir . $newFileName
+                )
+            ) {
+
+                // Delete old file
+                if (
+                    !empty($oldFile) &&
+                    file_exists($uploadDir . $oldFile)
+                ) {
+                    unlink($uploadDir . $oldFile);
+                }
+
+                $uploadFile = $newFileName;
+            }
+        }
+
+        $updatedAt = date('Y-m-d H:i:s');
+
+        $stmt = $mysqli->prepare("UPDATE e_contents SET
+            author_name = ?, 
+            module_name = ?, 
+            year = ?, 
+            learning_level = ?, 
+            course_subject_name = ?, 
+            course_code = ?, 
+            content_type = ?, 
+            instruction_language = ?, 
+            duration = ?, 
+            platform_name = ?, 
+            funding_grant_details = ?, 
+            content_link = ?,
+            upload_file = ?,
+            updated_at = ?
+            WHERE id = ?
+        ");
+
+        $stmt->bind_param(
+            "ssssssssssssssi",
+            $authorName,
+            $moduleName,
+            $publishYear,
+            $learningLevel,
+            $courseName,
+            $courseCode,
+            $contentType,
+            $language,
+            $duration,
+            $platform,
+            $fundingDetails,
+            $link,
+            $uploadFile,
+            $updatedAt,
+            $id
+        );
+
+        if ($stmt->execute()) {
+            echo json_encode([
+                'success' => true,
+                'message' => 'Record updated successfully.'
+            ]);
+        } else {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Failed to update record.'
+            ]);
+        }
     }
 
     exit;

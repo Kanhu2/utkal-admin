@@ -163,6 +163,10 @@ $endRecord = min($offset + $limit, $totalRecords);
           <div class="content-card">
             <form id="addPatentProductForm" method="POST" enctype="multipart/form-data">
 
+              <input type="hidden" name="edit_id" id="edit_id">
+
+              <input type="hidden" id="old_file" name="old_file">
+
               <div class="form-row">
                 <div class="form-group col-6">
                   <label for="contributerName">Name of the Contributer <span
@@ -254,6 +258,8 @@ $endRecord = min($offset + $limit, $totalRecords);
                 </div>
               </div>
 
+              <div id="existingFile" class="mt-2"></div>
+
               <!-- Form Actions Footer -->
               <div class="form-actions">
                 <button type="button" class="btn-cancel" id="cancelFormBtn">Cancel</button>
@@ -281,6 +287,82 @@ $endRecord = min($offset + $limit, $totalRecords);
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="action.js"></script>
+
+  <script>
+    $(document).on('click', '.btn-edit', function() {
+
+      $('#backToProjectsBtn').hide();
+
+      let id = $(this).data('id');
+
+      $.ajax({
+        url: 'actionForm.php',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          action: 'view_patent_product',
+          id: id
+        },
+        success: function(res) {
+
+          if (res.success) {
+
+            let data = res.data;
+
+            // Show form
+            $('#listViewContainer').hide();
+            $('#formViewContainer').show();
+
+            // Change title & button text
+            $('#formViewContainer h2').text('Edit Record');
+            $('#savePatentProduct').html('<i class="fa-regular fa-floppy-disk"></i> Update Record');
+
+            // Store ID
+            $('#edit_id').val(data.id);
+
+            // Fill form
+            $('#contributerName').val(data.contributors);
+            $('#institutionalAffiliation').val(data.institutional_affiliation);
+            $('#iprType').val(data.ipr_type);
+            $('#patentNumber').val(data.patent_number);
+            $('#patentTitle').val(data.patent_title);
+            $('#patentLocation').val(data.patent_location);
+            $('#publishYear').val(data.award_publish_year);
+            $('#appref').val(data.application_reference);
+
+            $('#old_file').val(data.upload_file);
+
+            if (data.upload_file) {
+
+              $('#existingFile').html(`
+                <a href="uploads/patent_ipr/${data.upload_file}"
+                  target="_blank"
+                  class="btn btn-sm btn-primary">
+                  <i class="fa fa-eye"></i> View Existing File
+                </a>
+              `);
+
+            } else {
+
+              $('#existingFile').html('');
+
+            }
+
+          } else {
+
+            Swal.fire(
+              'Error',
+              res.message,
+              'error'
+            );
+
+          }
+
+        }
+      });
+
+    });
+  </script>
 
   <script>
     $(document).on('click', '.btn-delete', function() {
